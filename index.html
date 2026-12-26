@@ -4335,9 +4335,7 @@ void main() {
 const oldText=btn.textContent;btn.disabled=true;btn.textContent='音乐加载中…';
 async function load(){const ps=['music-1.txt','music-2.txt','music-3.txt','music-4.txt'];
 const parts=await Promise.all(ps.map(p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p);return r.text()})));
-const bin=atob(parts.join('').trim());const bytes=new Uint8Array(bin.length);
-for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-document.getElementById('music').src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));}
+document.getElementById('music').src='data:audio/mpeg;base64,'+parts.join('').trim();}
 try{await load();btn.disabled=false;btn.textContent=oldText;}
 catch(e){btn.disabled=false;btn.textContent='音乐重试';
 btn.addEventListener('click',async function retry(ev){ev.stopImmediatePropagation();
